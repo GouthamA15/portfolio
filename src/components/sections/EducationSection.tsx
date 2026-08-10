@@ -26,13 +26,24 @@ const itemVariants = {
 
 export default function EducationSection() {
   return (
-    <section id="education" style={{ position: "relative" }}>
+    <section 
+      id="education" 
+      style={{ 
+        position: "relative", 
+        overflow: "hidden", 
+        minHeight: "90vh",
+        display: "flex",
+        alignItems: "center",
+        padding: "4rem 0 6rem"
+      }}
+    >
       <div className="container-base">
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           className="section-label"
+          style={{ marginBottom: "0.75rem" }}
         >
           Education
         </motion.div>
@@ -47,7 +58,7 @@ export default function EducationSection() {
             fontWeight: 800,
             letterSpacing: "-0.03em",
             color: "var(--text-primary)",
-            marginBottom: "4rem",
+            marginBottom: "3rem",
           }}
         >
           Academic <span className="gradient-text">Journey</span>
@@ -105,74 +116,76 @@ export default function EducationSection() {
               </div>
 
               {/* Right: content */}
-              <div style={{ paddingBottom: idx < education.length - 1 ? "4rem" : "0" }}>
-                {/* Period badge */}
-                <span
-                  style={{
-                    display: "inline-block",
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.1em",
-                    color: item.current ? "var(--brand)" : "var(--text-muted)",
-                    textTransform: "uppercase",
-                    marginBottom: "0.75rem",
-                  }}
-                >
-                  {item.period}
-                  {item.current && (
-                    <span
-                      style={{
-                        marginLeft: "0.75rem",
-                        padding: "0.2rem 0.6rem",
-                        borderRadius: "99px",
-                        background: "rgba(123,140,222,0.1)",
-                        border: "1px solid rgba(123,140,222,0.2)",
-                        color: "var(--brand)",
-                        fontSize: "0.7rem",
-                        letterSpacing: "0.02em",
-                      }}
-                    >
-                      Current
-                    </span>
-                  )}
-                </span>
-
+              <div style={{ paddingBottom: idx < education.length - 1 ? "2.5rem" : "0" }}>
                 <motion.div 
-                  whileHover={{ x: 10 }}
+                  whileHover={{ x: 8 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   className="glass-card" 
-                  style={{ padding: "2rem" }}
+                  style={{ 
+                    padding: "1.25rem 1.75rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.25rem",
+                    position: "relative"
+                  }}
                 >
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "1.25rem",
-                      fontWeight: 700,
-                      color: "var(--text-primary)",
-                      marginBottom: "0.4rem",
-                    }}
-                  >
-                    {item.degree}
-                  </h3>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "0.5rem" }}>
+                    <h3
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: "1.15rem",
+                        fontWeight: 700,
+                        color: "var(--text-primary)",
+                        letterSpacing: "-0.01em",
+                      }}
+                    >
+                      {item.degree}
+                    </h3>
+                    
+                    <span
+                      style={{
+                        fontSize: "0.75rem",
+                        fontWeight: 600,
+                        letterSpacing: "0.05em",
+                        color: item.current ? "var(--brand)" : "var(--text-muted)",
+                        textTransform: "uppercase",
+                        padding: "0.25rem 0.75rem",
+                        borderRadius: "99px",
+                        background: item.current ? "rgba(123,140,222,0.1)" : "rgba(255,255,255,0.03)",
+                        border: `1px solid ${item.current ? "rgba(123,140,222,0.2)" : "rgba(255,255,255,0.05)"}`,
+                      }}
+                    >
+                      {item.current ? "In Progress" : "Completed"}
+                    </span>
+                  </div>
+
                   <p
                     style={{
-                      fontSize: "1rem",
+                      fontSize: "0.95rem",
                       color: "var(--brand)",
-                      marginBottom: "1rem",
-                      fontWeight: 600,
+                      fontWeight: 500,
+                      opacity: 0.9,
                     }}
                   >
                     {item.institution}
                   </p>
-                  <p
-                    style={{
-                      fontSize: "0.95rem",
-                      color: "var(--text-secondary)",
-                      lineHeight: 1.7,
+
+                  <div 
+                    style={{ 
+                      display: "flex", 
+                      alignItems: "center", 
+                      gap: "0.5rem",
+                      marginTop: "0.25rem",
+                      fontSize: "0.85rem",
+                      color: "var(--text-muted)",
+                      fontWeight: 500
                     }}
                   >
-                    {item.description}
-                  </p>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    {item.period}
+                  </div>
                 </motion.div>
               </div>
             </motion.div>

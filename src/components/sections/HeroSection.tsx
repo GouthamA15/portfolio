@@ -27,10 +27,19 @@ export default function HeroSection(): JSX.Element {
   }, []);
 
   return (
-    <section id="hero" style={{ position: "relative", paddingTop: "72px" }}>
+    <section id="hero" style={{ position: "relative", paddingTop: "72px", overflow: "hidden" }}>
       {/* Decorative orb */}
       <motion.div
-        style={{ y: orbY, position: "absolute", width: 360, height: 360, background: "radial-gradient(circle, rgba(94,205,201,0.06) 0%, transparent 70%)", bottom: -40, right: -120, pointerEvents: "none" }}
+        style={{ 
+          y: orbY, 
+          position: "absolute", 
+          width: "min(360px, 80vw)", 
+          height: "min(360px, 80vw)", 
+          background: "radial-gradient(circle, rgba(94,205,201,0.06) 0%, transparent 70%)", 
+          bottom: -40, 
+          right: "-5%", 
+          pointerEvents: "none" 
+        }}
         className="orb"
         animate={{ x: [0, -20, 0], y: [0, 20, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}

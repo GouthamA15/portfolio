@@ -51,9 +51,19 @@ const itemVariants = {
 
 export default function SkillsSection() {
   return (
-    <section id="skills" style={{ position: "relative" }}>
+    <section 
+      id="skills" 
+      style={{ 
+        position: "relative", 
+        overflow: "hidden", 
+        minHeight: "80vh",
+        display: "flex",
+        alignItems: "center",
+        padding: "4rem 0 6rem"
+      }}
+    >
       <div className="container-base">
-        <div className="section-label">Skills</div>
+        <div className="section-label" style={{ marginBottom: "0.75rem" }}>Skills</div>
         <h2
           style={{
             fontFamily: "var(--font-display)",
@@ -61,7 +71,7 @@ export default function SkillsSection() {
             fontWeight: 800,
             letterSpacing: "-0.03em",
             color: "var(--text-primary)",
-            marginBottom: "3.5rem",
+            marginBottom: "2.5rem",
           }}
         >
           Technical <span className="gradient-text">Arsenal</span>

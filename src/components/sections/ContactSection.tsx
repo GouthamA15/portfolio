@@ -50,7 +50,17 @@ const itemVariants = {
 
 export default function ContactSection() {
   return (
-    <section id="contact" style={{ position: "relative" }}>
+    <section 
+      id="contact" 
+      style={{ 
+        position: "relative", 
+        overflow: "hidden", 
+        minHeight: "90vh",
+        display: "flex",
+        alignItems: "center",
+        padding: "4rem 0 8rem"
+      }}
+    >
       {/* Background orb */}
       <motion.div
         animate={{ 
@@ -61,11 +71,11 @@ export default function ContactSection() {
         className="orb"
         style={{
           position: "absolute",
-          width: "600px",
-          height: "600px",
+          width: "min(600px, 120vw)",
+          height: "min(600px, 120vw)",
           background: "radial-gradient(circle, rgba(94,205,201,0.08) 0%, transparent 70%)",
           bottom: "-150px",
-          right: "5%",
+          right: "-10%",
           pointerEvents: "none",
         }}
       />
@@ -76,6 +86,7 @@ export default function ContactSection() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           className="section-label"
+          style={{ marginBottom: "0.75rem" }}
         >
           Contact
         </motion.div>
@@ -90,7 +101,7 @@ export default function ContactSection() {
             fontWeight: 800,
             letterSpacing: "-0.03em",
             color: "var(--text-primary)",
-            marginBottom: "3.5rem",
+            marginBottom: "2.5rem",
           }}
         >
           Let&apos;s Build <span className="gradient-text">Together</span>

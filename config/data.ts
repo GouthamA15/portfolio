@@ -38,6 +38,14 @@ export const education = [
     description: "Completed intermediate education with Mathematics, Physics, and Chemistry stream. Developed a strong analytical foundation and early interest in programming.",
     current: false,
   },
+  {
+    id: "school",
+    degree: "Secondary Education",
+    institution: "Scholars High School",
+    period: "2021",
+    description: "Completed secondary education with strong foundations in mathematics and science.",
+    current: false
+  }
 ];
 
 export const projects = [

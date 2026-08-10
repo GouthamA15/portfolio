@@ -9,29 +9,29 @@ const qualities = [
   {
     icon: (
       <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0110 18.733V19a2 2 0 11-4 0v-.267c0-.851.31-1.671.875-2.312l.547-.547z" />
+      </svg>
+    ),
+    title: "Problem Solving",
+    text: "Approaching challenges with a first-principles mindset to find elegant, efficient solutions.",
+  },
+  {
+    icon: (
+      <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+      </svg>
+    ),
+    title: "Product Thinking",
+    text: "Balancing technical architecture with user experience to build products that truly resonate.",
+  },
+  {
+    icon: (
+      <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+        <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
       </svg>
     ),
     title: "Scalable Systems",
-    text: "Architecting backends and APIs that handle real-world load with clean separation of concerns.",
-  },
-  {
-    icon: (
-      <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
-      </svg>
-    ),
-    title: "AI + Full Stack",
-    text: "Integrating LLMs, RAG pipelines, and semantic search into production-grade web applications.",
-  },
-  {
-    icon: (
-      <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
-      </svg>
-    ),
-    title: "UI/UX Engineering",
-    text: "Translating design thinking into precise, responsive, and accessible frontend experiences.",
+    text: "Prioritizing maintainability and clean code to ensure systems can grow alongside their users.",
   },
 ];
 
@@ -40,23 +40,33 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.1,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { y: 24, opacity: 0 },
+  hidden: { y: 20, opacity: 0 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.8, ease: EASE_OUT },
+    transition: { duration: 0.6, ease: EASE_OUT },
   },
 };
 
 export default function AboutSection() {
   return (
-    <section id="about" style={{ position: "relative" }}>
+    <section 
+      id="about" 
+      style={{ 
+        position: "relative", 
+        overflow: "hidden", 
+        minHeight: "90vh",
+        display: "flex",
+        alignItems: "center",
+        padding: "4rem 0 6rem"
+      }}
+    >
       <div className="container-base">
         <motion.div 
           initial={{ opacity: 0 }}
@@ -75,7 +85,7 @@ export default function AboutSection() {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr",
-            gap: "4rem",
+            gap: "3rem",
             alignItems: "start",
           }}
         >
@@ -84,42 +94,42 @@ export default function AboutSection() {
             <h2
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "clamp(2rem, 5vw, 3rem)",
+                fontSize: "clamp(2rem, 5vw, 2.75rem)",
                 fontWeight: 800,
                 lineHeight: 1.1,
                 letterSpacing: "-0.03em",
                 color: "var(--text-primary)",
-                marginBottom: "2rem",
+                marginBottom: "1.5rem",
               }}
             >
-              Engineering at the edge of{" "}
-              <span className="gradient-text">AI and Design</span>
+              Crafting software with{" "}
+              <span className="gradient-text">Intent and Purpose</span>
             </h2>
 
-            <p
+            <div
               style={{
                 fontSize: "1.1rem",
                 color: "var(--text-secondary)",
                 lineHeight: 1.8,
-                marginBottom: "1.5rem",
-                maxWidth: "720px",
+                maxWidth: "800px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "1.25rem"
               }}
             >
-              {personalInfo.bio}
-            </p>
-
-            <p
-              style={{
-                fontSize: "1.1rem",
-                color: "var(--text-secondary)",
-                lineHeight: 1.8,
-                maxWidth: "720px",
-              }}
-            >
-              Currently pursuing my B.Tech in Computer Science, I&apos;ve worked on everything
-              from college management platforms to RAG-based chatbots and healthcare dashboards —
-              always with an eye for clean architecture and user-first thinking.
-            </p>
+              <p>
+                My approach to engineering isn&apos;t just about writing code; it&apos;s about 
+                understanding the <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>problem at its core</span>. 
+                I believe that the best systems are those that balance technical robustness with an 
+                uncompromising focus on the human experience.
+              </p>
+              <p>
+                I thrive on creating <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>maintainable, scalable architectures</span> that 
+                don&apos;t just work today, but evolve gracefully. Whether I&apos;m optimizing a backend 
+                pipeline or refining a user interaction, my goal is always to build software that is 
+                as resilient as it is intuitive.
+              </p>
+            </div>
           </motion.div>
 
           {/* Qualities grid */}
@@ -135,14 +145,14 @@ export default function AboutSection() {
               <motion.div 
                 key={q.title} 
                 variants={itemVariants}
-                whileHover={{ y: -5 }}
+                whileHover={{ y: -4 }}
                 className="glass-card" 
-                style={{ padding: "2rem" }}
+                style={{ padding: "1.75rem" }}
               >
                 <div
                   style={{
-                    width: "48px",
-                    height: "48px",
+                    width: "44px",
+                    height: "44px",
                     borderRadius: "12px",
                     background: "rgba(123,140,222,0.1)",
                     border: "1px solid rgba(123,140,222,0.2)",
@@ -150,7 +160,7 @@ export default function AboutSection() {
                     alignItems: "center",
                     justifyContent: "center",
                     color: "var(--brand)",
-                    marginBottom: "1.5rem",
+                    marginBottom: "1.25rem",
                   }}
                 >
                   {q.icon}
@@ -161,12 +171,12 @@ export default function AboutSection() {
                     fontSize: "1.1rem",
                     fontWeight: 700,
                     color: "var(--text-primary)",
-                    marginBottom: "0.75rem",
+                    marginBottom: "0.6rem",
                   }}
                 >
                   {q.title}
                 </h3>
-                <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", lineHeight: 1.7 }}>
+                <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.65 }}>
                   {q.text}
                 </p>
               </motion.div>
