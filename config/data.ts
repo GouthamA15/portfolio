@@ -18,7 +18,6 @@ export const personalInfo = {
 export const socialLinks = [
   { label: "GitHub", href: "https://github.com/GouthamA15", icon: "github" },
   { label: "LinkedIn", href: "https://linkedin.com/in/masna-goutham-kumar", icon: "linkedin" },
-  { label: "Twitter", href: "https://twitter.com/masnagoutham", icon: "twitter" },
 ];
 
 export const education = [
@@ -53,57 +52,50 @@ export const projects = [
     id: "kucet-cms",
     title: "KUCET College Management System",
     role: "Full Stack Developer",
+    image: "/projects/kucet-cms.jpg",
     description:
-      "A scalable college management platform designed for handling student operations, attendance systems, academic workflows, faculty management, and optimized administrative dashboards.",
+      "A college management platform built to handle student operations, attendance tracking, academic workflows, faculty records, and administrative dashboards. Designed to reduce manual admin overhead across departments.",
     stack: ["Next.js", "TailwindCSS", "MySQL", "REST APIs"],
-    repo: null,
-    demo: null,
+    github: "https://github.com/GouthamA15/KUCET_College_Management_System",
+    live: "https://kucet-college-management-system-elaq.onrender.com/",
     featured: true,
   },
   {
     id: "campus-chatbot",
     title: "Interactive Campus Chatbot",
     role: "Backend Developer",
+    image: "/projects/campus-chatbot.jpg",
     description:
-      "An AI-powered institutional assistant using semantic retrieval and dynamically processed university datasets to answer campus-related queries intelligently.",
+      "An AI assistant for institutional queries, built on semantic retrieval over scraped university data. Uses RAG pipelines to return context-grounded answers about campus facilities, schedules, and academic policies.",
     stack: ["ChromaDB", "RAG Pipelines", "Web Scraping", "Embeddings"],
-    repo: null,
-    demo: null,
+    github: "https://github.com/GouthamA15/campus-ai-agent",
+    live: "",
     featured: true,
   },
   {
-    id: "earlyrish",
-    title: "Earlyrish.ai Medical Dashboard",
-    role: "Full Stack Developer",
+    id: "ecg-ml",
+    title: "ECG Arrhythmia Analyzer",
+    role: "ML Engineer & Full Stack Developer",
+    image: "/projects/ecg-ml.jpg",
     description:
-      "A healthcare analytics dashboard focused on real-time data operations, patient workflow management, and secure reporting systems.",
+      "An end-to-end AI platform for classifying ECG images into four cardiac categories using CNN-based deep learning, with dedicated preprocessing, model evaluation, and FastAPI inference services.",
+    stack: ["TensorFlow/Keras", "CNN", "LSTM", "FastAPI", "React", "Vite", "Scikit-learn"],
+    github: "https://github.com/GouthamA15/ECG-ML",
+    live: "https://ecg-ml.vercel.app/",
+    featured: true
+  },
+  {
+    id: "earlyrisk",
+    title: "Earlyrisk.ai Medical Dashboard",
+    role: "Full Stack Developer",
+    image: "/projects/earlyrisk.jpg",
+    description:
+      "A healthcare analytics interface for real-time patient data operations and risk reporting. Handles secure patient workflows, risk scoring, and structured medical records management.",
     stack: ["Node.js", "FastAPI", "Supabase"],
-    repo: null,
-    demo: null,
+    github: "https://github.com/GouthamA15/earlyrisk_ai",
+    live: "",
     featured: false,
-  },
-  {
-    id: "bulk-cert",
-    title: "Bulk Certificate Generator",
-    role: "Full Stack Developer",
-    description:
-      "An automated platform for generating personalized certificates at scale using optimized PDF rendering workflows.",
-    stack: ["Python", "PyPDF", "Automation Tools"],
-    repo: null,
-    demo: null,
-    featured: false,
-  },
-  {
-    id: "multiclient-dashboard",
-    title: "MultiClient Template Dashboard",
-    role: "Full Stack Developer",
-    description:
-      "A reusable dashboard architecture for deploying customizable admin systems with modular UI components.",
-    stack: ["Next.js", "TailwindCSS", "TypeScript"],
-    repo: null,
-    demo: null,
-    featured: false,
-  },
+  }
 ];
 
 export const skills = {

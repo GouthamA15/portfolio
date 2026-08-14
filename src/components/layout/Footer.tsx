@@ -15,16 +15,9 @@ const LinkedInIcon = () => (
   </svg>
 );
 
-const TwitterIcon = () => (
-  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-  </svg>
-);
-
 const iconMap: Record<string, React.ReactNode> = {
   github: <GitHubIcon />,
   linkedin: <LinkedInIcon />,
-  twitter: <TwitterIcon />,
 };
 
 export default function Footer() {
@@ -33,7 +26,7 @@ export default function Footer() {
     <footer
       style={{
         borderTop: "1px solid var(--border)",
-        padding: "3rem 0",
+        padding: "1rem 0",
         background: "rgba(8,11,20,0.8)",
         backdropFilter: "blur(10px)",
       }}
@@ -65,7 +58,7 @@ export default function Footer() {
               style={{
                 fontSize: "0.85rem",
                 color: "var(--text-muted)",
-                marginTop: "0.4rem",
+                // marginTop: "0.2rem",
                 fontWeight: 500,
               }}
             >
@@ -73,33 +66,84 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Social links */}
-          <div style={{ display: "flex", gap: "0.75rem" }}>
-            {socialLinks.map((link) => (
-              <motion.a
-                key={link.label}
-                whileHover={{ y: -4, color: "var(--brand)", borderColor: "rgba(123,140,222,0.4)", background: "rgba(123,140,222,0.08)" }}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={link.label}
-                style={{
-                  width: "40px",
-                  height: "40px",
-                  borderRadius: "10px",
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid var(--border)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--text-muted)",
-                  textDecoration: "none",
-                  transition: "all 0.3s ease",
-                }}
-              >
-                {iconMap[link.icon]}
-              </motion.a>
-            ))}
+          {/* Social and Email links */}
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+            <motion.a
+              whileHover={{ 
+                y: -4, 
+                color: "#EA4335", 
+                borderColor: "rgba(234,67,53,0.4)", 
+                background: "rgba(234,67,53,0.08)",
+                boxShadow: "0 0 16px rgba(234,67,53,0.3)" 
+              }}
+              transition={{ duration: 0.15 }}
+              href={`mailto:${personalInfo.email}`}
+              title="Email"
+              style={{
+                width: "40px",
+                height: "40px",
+                borderRadius: "10px",
+                background: "rgba(255,255,255,0.04)",
+                border: "1px solid var(--border)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "var(--text-muted)",
+                textDecoration: "none",
+                transition: "all 0.15s ease",
+              }}
+            >
+              <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </motion.a>
+            {socialLinks.map((link) => {
+              const brandColor = link.icon === "github" ? "#ffffff" : link.icon === "linkedin" ? "#0A66C2" : "var(--brand)";
+              
+              // Helper to parse hex and add opacity for RGBA glow/bg
+              const hexToRgb = (hex: string) => {
+                const h = hex.replace("#", "");
+                const r = parseInt(h.substring(0, 2), 16) || 123;
+                const g = parseInt(h.substring(2, 4), 16) || 140;
+                const b = parseInt(h.substring(4, 6), 16) || 222;
+                return `${r},${g},${b}`;
+              };
+              const rgbColor = link.icon === "github" ? "255,255,255" : link.icon === "linkedin" ? "10,102,194" : "123,140,222";
+
+              return (
+                <motion.a
+                  key={link.label}
+                  whileHover={{ 
+                    y: -4, 
+                    color: brandColor, 
+                    borderColor: `rgba(${rgbColor},0.4)`, 
+                    background: `rgba(${rgbColor},0.08)`,
+                    boxShadow: `0 0 16px rgba(${rgbColor},0.3)`
+                  }}
+                  transition={{ duration: 0.15 }}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={link.label}
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "10px",
+                    background: "rgba(255,255,255,0.04)",
+                    border: "1px solid var(--border)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--text-muted)",
+                    textDecoration: "none",
+                    transition: "all 0.15s ease",
+                  }}
+                >
+                  {iconMap[link.icon]}
+                </motion.a>
+              );
+            })}
           </div>
 
           {/* Copyright */}

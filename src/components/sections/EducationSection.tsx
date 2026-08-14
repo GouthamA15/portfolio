@@ -34,7 +34,7 @@ export default function EducationSection() {
         minHeight: "90vh",
         display: "flex",
         alignItems: "center",
-        padding: "4rem 0 6rem"
+        padding: "calc(var(--section-padding-y) - 2rem) 0 var(--section-padding-y)"
       }}
     >
       <div className="container-base">
@@ -54,14 +54,18 @@ export default function EducationSection() {
           viewport={{ once: true }}
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(2rem, 5vw, 3rem)",
+            fontSize: "var(--h2-size)",
             fontWeight: 800,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             color: "var(--text-primary)",
             marginBottom: "3rem",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0 0.4rem",
+            lineHeight: 1.1
           }}
         >
-          Academic <span className="gradient-text">Journey</span>
+          <span>Academic</span> <span className="gradient-text">Journey</span>
         </motion.h2>
 
         {/* Timeline */}
@@ -116,13 +120,13 @@ export default function EducationSection() {
               </div>
 
               {/* Right: content */}
-              <div style={{ paddingBottom: idx < education.length - 1 ? "2.5rem" : "0" }}>
+              <div style={{ paddingBottom: idx < education.length - 1 ? "calc(var(--card-gap) * 2)" : "0" }}>
                 <motion.div 
                   whileHover={{ x: 8 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   className="glass-card" 
                   style={{ 
-                    padding: "1.25rem 1.75rem",
+                    padding: "var(--card-padding-sm)",
                     display: "flex",
                     flexDirection: "column",
                     gap: "0.25rem",
@@ -133,7 +137,7 @@ export default function EducationSection() {
                     <h3
                       style={{
                         fontFamily: "var(--font-display)",
-                        fontSize: "1.15rem",
+                        fontSize: "var(--h3-size)",
                         fontWeight: 700,
                         color: "var(--text-primary)",
                         letterSpacing: "-0.01em",
@@ -161,7 +165,7 @@ export default function EducationSection() {
 
                   <p
                     style={{
-                      fontSize: "0.95rem",
+                      fontSize: "var(--text-sm)",
                       color: "var(--brand)",
                       fontWeight: 500,
                       opacity: 0.9,

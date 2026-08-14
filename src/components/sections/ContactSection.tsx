@@ -17,16 +17,9 @@ const LinkedInIcon = () => (
   </svg>
 );
 
-const TwitterIcon = () => (
-  <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-  </svg>
-);
-
 const iconMap: Record<string, JSX.Element> = {
   github: <GitHubIcon />,
   linkedin: <LinkedInIcon />,
-  twitter: <TwitterIcon />,
 };
 
 const containerVariants = {
@@ -58,7 +51,7 @@ export default function ContactSection() {
         minHeight: "90vh",
         display: "flex",
         alignItems: "center",
-        padding: "4rem 0 8rem"
+        padding: "calc(var(--section-padding-y) - 2rem) 0 calc(var(--section-padding-y) - 1rem)"
       }}
     >
       {/* Background orb */}
@@ -97,14 +90,18 @@ export default function ContactSection() {
           viewport={{ once: true }}
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(2rem, 5vw, 3rem)",
+            fontSize: "var(--h2-size)",
             fontWeight: 800,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             color: "var(--text-primary)",
             marginBottom: "2.5rem",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0 0.4rem",
+            lineHeight: 1.1
           }}
         >
-          Let&apos;s Build <span className="gradient-text">Together</span>
+          <span>Let&apos;s Build</span> <span className="gradient-text">Together</span>
         </motion.h2>
 
         <motion.div
@@ -115,152 +112,26 @@ export default function ContactSection() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
-            gap: "3rem",
+            gap: "calc(var(--card-gap) * 2)",
             alignItems: "start",
           }}
         >
           {/* Left: CTA text */}
           <motion.div variants={itemVariants}>
-            <p
-              style={{
-                fontSize: "1.1rem",
-                color: "var(--text-secondary)",
-                lineHeight: 1.8,
-                maxWidth: "480px",
-                marginBottom: "2.5rem",
-              }}
-            >
+            <p className="contact-desc">
               I&apos;m actively looking for full-time roles, internships, and exciting
               collaborations. If you&apos;re building something meaningful — I&apos;d love to
               be part of it.
             </p>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", marginBottom: "2.5rem" }}>
-              <motion.a
-                whileHover={{ x: 8, borderColor: "rgba(123,140,222,0.4)" }}
-                href={`mailto:${personalInfo.email}`}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "1rem",
-                  padding: "1.25rem",
-                  borderRadius: "16px",
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid var(--border)",
-                  textDecoration: "none",
-                  transition: "background 0.3s ease",
-                  color: "inherit",
-                }}
-              >
-                <div
-                  style={{
-                    width: "44px",
-                    height: "44px",
-                    borderRadius: "12px",
-                    background: "rgba(123,140,222,0.1)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--brand)",
-                    flexShrink: 0,
-                  }}
-                >
-                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                  </svg>
-                </div>
-                <div>
-                  <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.2rem", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>
-                    Email
-                  </div>
-                  <div style={{ fontSize: "1rem", color: "var(--text-primary)", fontWeight: 500 }}>
-                    {personalInfo.email}
-                  </div>
-                </div>
-              </motion.a>
-
-              <motion.a
-                whileHover={{ x: 8, borderColor: "rgba(94,205,201,0.4)" }}
-                href={`tel:${personalInfo.phone}`}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "1rem",
-                  padding: "1.25rem",
-                  borderRadius: "16px",
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid var(--border)",
-                  textDecoration: "none",
-                  transition: "background 0.3s ease",
-                  color: "inherit",
-                }}
-              >
-                <div
-                  style={{
-                    width: "44px",
-                    height: "44px",
-                    borderRadius: "12px",
-                    background: "rgba(94,205,201,0.1)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--accent-teal)",
-                    flexShrink: 0,
-                  }}
-                >
-                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.72 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.62-.62a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
-                  </svg>
-                </div>
-                <div>
-                  <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.2rem", letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 600 }}>
-                    Phone
-                  </div>
-                  <div style={{ fontSize: "1rem", color: "var(--text-primary)", fontWeight: 500 }}>
-                    {personalInfo.phone}
-                  </div>
-                </div>
-              </motion.a>
-            </div>
-
-            {/* Social links */}
-            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-              {socialLinks.map((link) => (
-                <motion.a
-                  key={link.label}
-                  whileHover={{ y: -3, background: "rgba(255,255,255,0.08)", borderColor: "var(--brand)" }}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.6rem",
-                    padding: "0.6rem 1.15rem",
-                    borderRadius: "10px",
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid var(--border)",
-                    color: "var(--text-secondary)",
-                    textDecoration: "none",
-                    fontSize: "0.9rem",
-                    transition: "all 0.2s ease",
-                    fontWeight: 500,
-                  }}
-                >
-                  {iconMap[link.icon]}
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
           </motion.div>
 
           {/* Right: CTA card */}
           <motion.div
             variants={itemVariants}
-            className="glass-card"
+            className="glass-card contact-cta-card"
             style={{
-              padding: "2.5rem",
+              padding: "calc(var(--card-padding) * 1.25)",
               background: "rgba(123,140,222,0.08)",
               borderColor: "rgba(123,140,222,0.2)",
               display: "flex",
@@ -269,16 +140,14 @@ export default function ContactSection() {
             }}
           >
             <div
+              className="cta-icon"
               style={{
-                width: "56px",
-                height: "56px",
                 borderRadius: "14px",
                 background: "rgba(123,140,222,0.15)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 color: "var(--brand)",
-                marginBottom: "1.75rem",
               }}
             >
               <svg width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -289,7 +158,7 @@ export default function ContactSection() {
             <h3
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "1.5rem",
+                fontSize: "calc(var(--h3-size) * 1.25)",
                 fontWeight: 800,
                 color: "var(--text-primary)",
                 marginBottom: "1rem",
@@ -299,11 +168,10 @@ export default function ContactSection() {
               Open to <span style={{ color: "var(--brand)" }}>opportunities</span>
             </h3>
             <p
+              className="cta-desc"
               style={{
-                fontSize: "1rem",
                 color: "var(--text-secondary)",
                 lineHeight: 1.7,
-                marginBottom: "2rem",
               }}
             >
               Whether it&apos;s a full-time role, a freelance project, or an open source
@@ -324,6 +192,50 @@ export default function ContactSection() {
           </motion.div>
         </motion.div>
       </div>
+
+      <style>{`
+        .contact-desc {
+          font-size: 1rem;
+          color: var(--text-secondary);
+          line-height: 1.7;
+          max-width: 480px;
+          margin-bottom: 2.5rem;
+        }
+        .cta-icon {
+          width: 56px;
+          height: 56px;
+          margin-bottom: 1.75rem;
+        }
+        .cta-desc {
+          font-size: 1rem;
+          margin-bottom: 2rem;
+        }
+
+        @media (max-width: 767px) {
+          #contact {
+            min-height: auto !important;
+            padding-bottom: 2rem !important;
+          }
+          .contact-desc {
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+          }
+          .cta-icon {
+            width: 40px !important;
+            height: 40px !important;
+            margin-bottom: 1rem !important;
+          }
+          .cta-desc {
+            font-size: 0.85rem !important;
+            margin-bottom: 1.25rem !important;
+            line-height: 1.5 !important;
+          }
+          .contact-cta-card {
+            padding: 1.25rem !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

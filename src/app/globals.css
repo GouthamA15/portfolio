@@ -1,13 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: 'Syne', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-
+  /* Fonts are injected by next/font/google via layout.tsx */
+  
   /* Core palette */
   --bg-base: #080b14;
   --bg-elevated: #0d1120;
@@ -30,6 +27,17 @@
   --accent-teal: #5ecdc9;
   --accent-violet: #a78bfa;
   --accent-amber: #f59e0b;
+
+  /* Responsive Variables (Desktop Default) */
+  --section-padding-y: 6rem;
+  --card-padding: 1.75rem;
+  --card-padding-sm: 1.25rem 1.75rem;
+  --card-gap: 1.25rem;
+  --text-base: 1rem;
+  --text-sm: 0.9rem;
+  --text-xs: 0.85rem;
+  --h2-size: clamp(1.75rem, 5vw, 3rem);
+  --h3-size: 1.15rem;
 }
 
 * {
@@ -40,7 +48,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 10px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -81,6 +89,20 @@ body {
   .container-base {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-padding-y: 4rem;
+    --card-padding: 1.15rem;
+    --card-padding-sm: 0.85rem 1.15rem;
+    --card-gap: 0.85rem;
+    --text-base: 0.9rem;
+    --text-sm: 0.85rem;
+    --text-xs: 0.75rem;
+    --h2-size: 1.6rem;
+    --h3-size: 1rem;
   }
 }
 
@@ -343,13 +365,13 @@ body {
 /* Responsive nav */
 @media (max-width: 767px) {
   .mobile-hidden {
-    display: none;
+    display: none !important;
   }
 }
 
   /* Responsive visibility helpers */
   .mobile-only {
-    display: none;
+    display: none !important;
   }
   .desktop-only {
     display: block;
@@ -357,7 +379,7 @@ body {
 
   @media (max-width: 768px) {
     .mobile-only {
-      display: block;
+      display: flex !important;
     }
     .desktop-only {
       display: none !important;

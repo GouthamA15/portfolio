@@ -64,7 +64,7 @@ export default function AboutSection() {
         minHeight: "90vh",
         display: "flex",
         alignItems: "center",
-        padding: "4rem 0 6rem"
+        padding: "calc(var(--section-padding-y) - 2rem) 0 var(--section-padding-y)"
       }}
     >
       <div className="container-base">
@@ -94,10 +94,10 @@ export default function AboutSection() {
             <h2
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "clamp(2rem, 5vw, 2.75rem)",
+                fontSize: "var(--h2-size)",
                 fontWeight: 800,
-                lineHeight: 1.1,
-                letterSpacing: "-0.03em",
+                lineHeight: 1.2,
+                letterSpacing: "-0.02em",
                 color: "var(--text-primary)",
                 marginBottom: "1.5rem",
               }}
@@ -108,13 +108,13 @@ export default function AboutSection() {
 
             <div
               style={{
-                fontSize: "1.1rem",
+                fontSize: "var(--text-sm)",
                 color: "var(--text-secondary)",
-                lineHeight: 1.8,
+                lineHeight: 1.7,
                 maxWidth: "800px",
                 display: "flex",
                 flexDirection: "column",
-                gap: "1.25rem"
+                gap: "var(--card-gap)"
               }}
             >
               <p>
@@ -137,8 +137,8 @@ export default function AboutSection() {
             variants={containerVariants}
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "1.25rem",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+              gap: "var(--card-gap)",
             }}
           >
             {qualities.map((q) => (
@@ -147,7 +147,7 @@ export default function AboutSection() {
                 variants={itemVariants}
                 whileHover={{ y: -4 }}
                 className="glass-card" 
-                style={{ padding: "1.75rem" }}
+                style={{ padding: "var(--card-padding)" }}
               >
                 <div
                   style={{
@@ -160,7 +160,7 @@ export default function AboutSection() {
                     alignItems: "center",
                     justifyContent: "center",
                     color: "var(--brand)",
-                    marginBottom: "1.25rem",
+                    marginBottom: "var(--card-gap)",
                   }}
                 >
                   {q.icon}
@@ -168,7 +168,7 @@ export default function AboutSection() {
                 <h3
                   style={{
                     fontFamily: "var(--font-display)",
-                    fontSize: "1.1rem",
+                    fontSize: "var(--h3-size)",
                     fontWeight: 700,
                     color: "var(--text-primary)",
                     marginBottom: "0.6rem",
@@ -176,7 +176,7 @@ export default function AboutSection() {
                 >
                   {q.title}
                 </h3>
-                <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.65 }}>
+                <p style={{ fontSize: "var(--text-xs)", color: "var(--text-secondary)", lineHeight: 1.65 }}>
                   {q.text}
                 </p>
               </motion.div>
