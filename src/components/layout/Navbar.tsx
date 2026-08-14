@@ -28,12 +28,24 @@ export default function Navbar() {
       threshold: 0,
     };
 
+    const intersectingSections = new Set<string>();
+
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+          intersectingSections.add(entry.target.id);
+        } else {
+          intersectingSections.delete(entry.target.id);
         }
       });
+      
+      if (intersectingSections.size > 0) {
+        // Find the most relevant intersecting section (could be multiple on screen)
+        // We'll just take the latest one that entered, or iterate to find first
+        setActiveSection(Array.from(intersectingSections)[0]);
+      } else {
+        setActiveSection("");
+      }
     };
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
@@ -76,7 +88,7 @@ export default function Navbar() {
           left: 0,
           width: "100%",
           maxWidth: "100%",
-          zIndex: 100,
+          zIndex: 110,
           transition: "all 0.3s ease",
           background: scrolled
             ? "rgba(8,11,20,0.75)"
@@ -223,8 +235,7 @@ export default function Navbar() {
               style={{
                 position: "fixed",
                 inset: 0,
-                background: "rgba(0,0,0,0.6)",
-                backdropFilter: "blur(4px)",
+                background: "rgba(0,0,0,0.85)",
                 zIndex: 105,
               }}
             />
@@ -246,7 +257,6 @@ export default function Navbar() {
                 display: "flex",
                 flexDirection: "column",
                 gap: "0.75rem",
-                boxShadow: "-10px 0 30px rgba(0,0,0,0.5)",
                 overflowX: "hidden",
                 borderLeft: "1px solid var(--border)",
               }}

@@ -160,6 +160,24 @@ export default function SkillsSection() {
           transition: transform 0.2s ease !important;
         }
 
+        /* Mobile specific styling to optimize performance */
+        @media (max-width: 767px) {
+          .skill-card {
+            pointer-events: none !important;
+            transform: none !important;
+          }
+          .skill-icon {
+            color: var(--hover-color) !important;
+            filter: none !important;
+          }
+          .skill-name {
+            color: var(--text-primary) !important;
+          }
+          .hover-glow {
+            display: none !important;
+          }
+        }
+
         /* Desktop Hover Effects */
         @media (min-width: 768px) {
           .skill-card:hover {
@@ -178,16 +196,7 @@ export default function SkillsSection() {
           }
         }
 
-        /* Mobile Static Colors */
-        @media (max-width: 767px) {
-          .skill-icon {
-            filter: grayscale(0) opacity(1);
-            color: var(--hover-color);
-          }
-          .skill-name {
-            color: var(--text-primary);
-          }
-        }
+
       `}</style>
     </section>
   );
