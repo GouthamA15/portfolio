@@ -47,7 +47,7 @@ export default function HeroSection(): JSX.Element {
       />
 
       {/* Mobile-only stacked hero */}
-      <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="container-base mobile-only" style={{ position: "relative", zIndex: 1, paddingTop: "1rem", paddingBottom: "1rem", minHeight: "calc(100vh - 100px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="container-base mobile-only" style={{ position: "relative", zIndex: 1, paddingTop: "2rem", paddingBottom: "1rem", minHeight: "calc(100vh - 72px)" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "center", textAlign: "center" }}>
           <motion.div variants={itemVariants} style={{ width: "100%" }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.35rem 0.9rem", borderRadius: 99, fontSize: "0.8rem", fontWeight: 500, background: "rgba(94,205,201,0.08)", border: "1px solid rgba(94,205,201,0.2)", color: "var(--accent-teal)" }}>
