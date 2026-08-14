@@ -160,7 +160,7 @@ export default function HeroSection(): JSX.Element {
             <div className="glass-card hero-image-wrap" style={{ width: "clamp(160px, 30vw, 340px)", aspectRatio: "1 / 1", borderRadius: "9999px", overflow: "hidden", position: "relative", zIndex: 1 }}>
               <div className="hero-image-glow" />
               {personalInfo.avatar ? (
-                <Image src={personalInfo.avatar} alt={`${personalInfo.name} profile`} fill sizes="(min-width: 769px) 340px" className="hero-image" style={{ objectFit: "cover" }} priority />
+                <img src={personalInfo.avatar} alt={`${personalInfo.name} profile`} className="hero-image" />
               ) : (
                 <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center" }}>
                   <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-primary)" }}>MGK</div>

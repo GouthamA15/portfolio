@@ -371,7 +371,7 @@ body {
 
   /* Responsive visibility helpers */
   .mobile-only {
-    display: none;
+    display: none !important;
   }
   .desktop-only {
     display: block;
@@ -379,7 +379,7 @@ body {
 
   @media (max-width: 768px) {
     .mobile-only {
-      display: block;
+      display: flex !important;
     }
     .desktop-only {
       display: none !important;
