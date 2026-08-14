@@ -59,7 +59,7 @@ export default function SkillsSection() {
         minHeight: "80vh",
         display: "flex",
         alignItems: "center",
-        padding: "4rem 0 6rem"
+        padding: "calc(var(--section-padding-y) - 2rem) 0 var(--section-padding-y)"
       }}
     >
       <div className="container-base">
@@ -67,14 +67,18 @@ export default function SkillsSection() {
         <h2
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(2rem, 5vw, 3rem)",
+            fontSize: "var(--h2-size)",
             fontWeight: 800,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             color: "var(--text-primary)",
             marginBottom: "2.5rem",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0 0.4rem",
+            lineHeight: 1.1
           }}
         >
-          Technical <span className="gradient-text">Arsenal</span>
+          <span>Technical</span> <span className="gradient-text">Arsenal</span>
         </h2>
 
         <motion.div
@@ -85,24 +89,20 @@ export default function SkillsSection() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 140px), 1fr))",
-            gap: "1.25rem",
+            gap: "var(--card-gap)",
           }}
         >
           {skillIcons.map((skill) => (
             <motion.div
               key={skill.name}
               variants={itemVariants}
-              whileHover={{ 
-                y: -5,
-                transition: { duration: 0.2 }
-              }}
-              className="glass-card"
+              className="glass-card skill-card"
               style={{
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                padding: "1.75rem 1.25rem",
+                padding: "var(--card-padding-sm)",
                 textAlign: "center",
                 position: "relative",
                 overflow: "hidden",
@@ -126,19 +126,16 @@ export default function SkillsSection() {
               <skill.icon 
                 size={32} 
                 style={{ 
-                  color: "var(--text-secondary)", 
                   marginBottom: "1rem",
                   transition: "all 0.3s ease",
-                  filter: "grayscale(1) opacity(0.7)",
                 }} 
                 className="skill-icon"
               />
               
               <span
                 style={{
-                  fontSize: "0.85rem",
+                  fontSize: "var(--text-xs)",
                   fontWeight: 600,
-                  color: "var(--text-muted)",
                   letterSpacing: "0.01em",
                   transition: "color 0.3s ease",
                 }}
@@ -152,16 +149,44 @@ export default function SkillsSection() {
       </div>
 
       <style>{`
-        .glass-card:hover .skill-icon {
-          filter: grayscale(0) opacity(1) !important;
-          color: var(--hover-color) !important;
-          transform: scale(1.1);
+        .skill-icon {
+          color: var(--text-secondary);
+          filter: grayscale(1) opacity(0.7);
         }
-        .glass-card:hover .skill-name {
-          color: var(--text-primary) !important;
+        .skill-name {
+          color: var(--text-muted);
         }
-        .glass-card:hover .hover-glow {
-          opacity: 1 !important;
+        .skill-card {
+          transition: transform 0.2s ease !important;
+        }
+
+        /* Desktop Hover Effects */
+        @media (min-width: 768px) {
+          .skill-card:hover {
+            transform: translateY(-5px) !important;
+          }
+          .glass-card:hover .skill-icon {
+            filter: grayscale(0) opacity(1);
+            color: var(--hover-color);
+            transform: scale(1.1);
+          }
+          .glass-card:hover .skill-name {
+            color: var(--text-primary);
+          }
+          .glass-card:hover .hover-glow {
+            opacity: 1;
+          }
+        }
+
+        /* Mobile Static Colors */
+        @media (max-width: 767px) {
+          .skill-icon {
+            filter: grayscale(0) opacity(1);
+            color: var(--hover-color);
+          }
+          .skill-name {
+            color: var(--text-primary);
+          }
         }
       `}</style>
     </section>

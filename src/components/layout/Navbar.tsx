@@ -54,9 +54,9 @@ export default function Navbar() {
     const id = href.replace("#", "");
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80;
+      const navHeight = 10;
       const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
+      const offsetPosition = elementPosition + window.pageYOffset - navHeight;
       window.scrollTo({
         top: offsetPosition,
         behavior: "smooth",
@@ -209,82 +209,83 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-
-        {/* Mobile Menu Overlay */}
-        <AnimatePresence>
-          {menuOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  position: "fixed",
-                  inset: 0,
-                  background: "rgba(0,0,0,0.6)",
-                  backdropFilter: "blur(4px)",
-                  zIndex: 105,
-                }}
-              />
-              <motion.div
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
-                transition={{ duration: 0.4, ease: EASE_OUT }}
-                style={{
-                  position: "fixed",
-                  top: 0,
-                  right: 0,
-                  bottom: 0,
-                  width: "80%",
-                  maxWidth: "320px",
-                  background: "var(--bg-elevated)",
-                  zIndex: 106,
-                  padding: "6rem 2rem 2rem",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.75rem",
-                  boxShadow: "-10px 0 30px rgba(0,0,0,0.5)",
-                  overflowX: "hidden",
-                }}
-              >
-                {navLinks.map((link) => {
-                  const isActive = activeSection === link.href.replace("#", "");
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                      style={{
-                        display: "block",
-                        padding: "1rem 1.25rem",
-                        fontSize: "1.1rem",
-                        fontWeight: 500,
-                        borderRadius: "12px",
-                        color: isActive ? "var(--brand)" : "var(--text-secondary)",
-                        textDecoration: "none",
-                        background: isActive ? "rgba(123, 140, 222, 0.08)" : "transparent",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
-                <a
-                  href="#contact"
-                  onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); }}
-                  className="btn-primary"
-                  style={{ marginTop: "2rem", width: "100%", justifyContent: "center", padding: "1rem" }}
-                >
-                  Hire Me
-                </a>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
       </motion.nav>
+
+      {/* Mobile Menu Overlay - OUTSIDE motion.nav to avoid backdrop-filter and transform containing-block bugs */}
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMenuOpen(false)}
+              style={{
+                position: "fixed",
+                inset: 0,
+                background: "rgba(0,0,0,0.6)",
+                backdropFilter: "blur(4px)",
+                zIndex: 105,
+              }}
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.4, ease: EASE_OUT }}
+              style={{
+                position: "fixed",
+                top: 0,
+                right: 0,
+                bottom: 0,
+                width: "80%",
+                maxWidth: "320px",
+                background: "var(--bg-elevated)",
+                zIndex: 106,
+                padding: "6rem 2rem 2rem",
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.75rem",
+                boxShadow: "-10px 0 30px rgba(0,0,0,0.5)",
+                overflowX: "hidden",
+                borderLeft: "1px solid var(--border)",
+              }}
+            >
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.replace("#", "");
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
+                    style={{
+                      display: "block",
+                      padding: "1rem 1.25rem",
+                      fontSize: "1.1rem",
+                      fontWeight: 500,
+                      borderRadius: "12px",
+                      color: isActive ? "var(--brand)" : "var(--text-secondary)",
+                      textDecoration: "none",
+                      background: isActive ? "rgba(123, 140, 222, 0.08)" : "transparent",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+              <a
+                href="#contact"
+                onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); }}
+                className="btn-primary"
+                style={{ marginTop: "2rem", width: "100%", justifyContent: "center", padding: "1rem" }}
+              >
+                Hire Me
+              </a>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       <style>{`
         @media (max-width: 767px) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { personalInfo } from "../../../config/data";
 
@@ -46,7 +47,7 @@ export default function HeroSection(): JSX.Element {
       />
 
       {/* Mobile-only stacked hero */}
-      <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="container-base mobile-only" style={{ position: "relative", zIndex: 1, paddingTop: "1rem", paddingBottom: "1rem", minHeight: "calc(100vh - 72px)" }}>
+      <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="container-base mobile-only" style={{ position: "relative", zIndex: 1, paddingTop: "1rem", paddingBottom: "1rem", minHeight: "calc(100vh - 100px)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "center", textAlign: "center" }}>
           <motion.div variants={itemVariants} style={{ width: "100%" }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.35rem 0.9rem", borderRadius: 99, fontSize: "0.8rem", fontWeight: 500, background: "rgba(94,205,201,0.08)", border: "1px solid rgba(94,205,201,0.2)", color: "var(--accent-teal)" }}>
@@ -56,9 +57,9 @@ export default function HeroSection(): JSX.Element {
           </motion.div>
 
           <motion.div variants={itemVariants} style={{ display: "flex", justifyContent: "center", width: "100%" }}>
-            <div className="glass-card" style={{ width: "clamp(110px, 36vw, 200px)", aspectRatio: "1 / 1", borderRadius: "9999px", overflow: "hidden" }}>
+            <div className="glass-card" style={{ width: "clamp(110px, 36vw, 200px)", aspectRatio: "1 / 1", borderRadius: "9999px", overflow: "hidden", position: "relative" }}>
               {personalInfo.avatar ? (
-                <img src={personalInfo.avatar} alt={`${personalInfo.name} profile`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                <Image src={personalInfo.avatar} alt={`${personalInfo.name} profile`} fill sizes="(max-width: 768px) 200px" style={{ objectFit: "cover", display: "block" }} priority />
               ) : (
                 <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center" }}>
                   <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-primary)" }}>MGK</div>
@@ -93,7 +94,7 @@ export default function HeroSection(): JSX.Element {
             <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="#contact" className="btn-primary">
               Hire Me
             </motion.a>
-            <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="#" className="btn-outline">
+            <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="/Goutham_Full_Stack_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">
               Resume
             </motion.a>
           </motion.div>
@@ -136,16 +137,16 @@ export default function HeroSection(): JSX.Element {
               <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="#contact" className="btn-primary">
                 Hire Me
               </motion.a>
-              <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="#" className="btn-outline">
+              <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="/Goutham_Full_Stack_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">
                 Resume
               </motion.a>
             </motion.div>
 
             <motion.div variants={itemVariants} style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", paddingTop: "2.5rem", borderTop: "1px solid rgba(255,255,255,0.06)", flexWrap: "wrap" }}>
               {[
-                { label: "Projects Built", value: "5+" },
+                { label: "Projects Built", value: "4+" },
                 { label: "Technologies", value: "15+" },
-                { label: "Years Learning", value: "3+" },
+                { label: "Years Learning", value: "2+" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--text-primary)", lineHeight: 1 }}>{stat.value}</div>
@@ -159,7 +160,7 @@ export default function HeroSection(): JSX.Element {
             <div className="glass-card hero-image-wrap" style={{ width: "clamp(160px, 30vw, 340px)", aspectRatio: "1 / 1", borderRadius: "9999px", overflow: "hidden", position: "relative", zIndex: 1 }}>
               <div className="hero-image-glow" />
               {personalInfo.avatar ? (
-                <img src={personalInfo.avatar} alt={`${personalInfo.name} profile`} className="hero-image" />
+                <Image src={personalInfo.avatar} alt={`${personalInfo.name} profile`} fill sizes="(min-width: 769px) 340px" className="hero-image" style={{ objectFit: "cover" }} priority />
               ) : (
                 <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center" }}>
                   <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, color: "var(--text-primary)" }}>MGK</div>

@@ -17,16 +17,9 @@ const LinkedInIcon = () => (
   </svg>
 );
 
-const TwitterIcon = () => (
-  <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-  </svg>
-);
-
 const iconMap: Record<string, JSX.Element> = {
   github: <GitHubIcon />,
   linkedin: <LinkedInIcon />,
-  twitter: <TwitterIcon />,
 };
 
 const containerVariants = {
@@ -58,7 +51,7 @@ export default function ContactSection() {
         minHeight: "90vh",
         display: "flex",
         alignItems: "center",
-        padding: "4rem 0 8rem"
+        padding: "calc(var(--section-padding-y) - 2rem) 0 calc(var(--section-padding-y) + 2rem)"
       }}
     >
       {/* Background orb */}
@@ -97,14 +90,18 @@ export default function ContactSection() {
           viewport={{ once: true }}
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(2rem, 5vw, 3rem)",
+            fontSize: "var(--h2-size)",
             fontWeight: 800,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             color: "var(--text-primary)",
             marginBottom: "2.5rem",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0 0.4rem",
+            lineHeight: 1.1
           }}
         >
-          Let&apos;s Build <span className="gradient-text">Together</span>
+          <span>Let&apos;s Build</span> <span className="gradient-text">Together</span>
         </motion.h2>
 
         <motion.div
@@ -115,7 +112,7 @@ export default function ContactSection() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
-            gap: "3rem",
+            gap: "calc(var(--card-gap) * 2)",
             alignItems: "start",
           }}
         >
@@ -123,9 +120,9 @@ export default function ContactSection() {
           <motion.div variants={itemVariants}>
             <p
               style={{
-                fontSize: "1.1rem",
+                fontSize: "1rem",
                 color: "var(--text-secondary)",
-                lineHeight: 1.8,
+                lineHeight: 1.7,
                 maxWidth: "480px",
                 marginBottom: "2.5rem",
               }}
@@ -143,7 +140,7 @@ export default function ContactSection() {
                   display: "flex",
                   alignItems: "center",
                   gap: "1rem",
-                  padding: "1.25rem",
+                  padding: "var(--card-padding-sm)",
                   borderRadius: "16px",
                   background: "rgba(255,255,255,0.03)",
                   border: "1px solid var(--border)",
@@ -187,7 +184,7 @@ export default function ContactSection() {
                   display: "flex",
                   alignItems: "center",
                   gap: "1rem",
-                  padding: "1.25rem",
+                  padding: "var(--card-padding-sm)",
                   borderRadius: "16px",
                   background: "rgba(255,255,255,0.03)",
                   border: "1px solid var(--border)",
@@ -260,7 +257,7 @@ export default function ContactSection() {
             variants={itemVariants}
             className="glass-card"
             style={{
-              padding: "2.5rem",
+              padding: "calc(var(--card-padding) * 1.25)",
               background: "rgba(123,140,222,0.08)",
               borderColor: "rgba(123,140,222,0.2)",
               display: "flex",
@@ -289,7 +286,7 @@ export default function ContactSection() {
             <h3
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "1.5rem",
+                fontSize: "calc(var(--h3-size) * 1.25)",
                 fontWeight: 800,
                 color: "var(--text-primary)",
                 marginBottom: "1rem",
