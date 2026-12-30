@@ -5,6 +5,7 @@ import AboutSection from "@/components/sections/AboutSection";
 import EducationSection from "@/components/sections/EducationSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import SkillsSection from "@/components/sections/SkillsSection";
+import SpotifySection from "@/components/sections/SpotifySection";
 import ContactSection from "@/components/sections/ContactSection";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <EducationSection />
       <ProjectsSection />
       <SkillsSection />
+      <SpotifySection />
       <ContactSection />
       <Footer />
     </main>

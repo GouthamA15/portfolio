@@ -129,3 +129,43 @@ export const skills = {
   Databases: ["MySQL", "Supabase", "PostgreSQL", "MongoDB", "Redis"],
   "Dev Tools": ["Git", "Docker", "GitHub Actions", "Vercel", "Linux", "VS Code"],
 };
+
+export interface SpotifyTrack {
+  id: string;
+  title: string;
+  artist: string;
+  cover: string;
+}
+
+export const spotifyTracks: SpotifyTrack[] = [
+  {
+    id: "6FIaAGKucC6rgxpTGNLSBx",
+    title: "Swagatham Krishna",
+    artist: "Niranjana Ramanan",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02592bca28d2623c60ed8ca2bc",
+  },
+  {
+    id: "1zB4vmk8tFRmM9UULNzbLB",
+    title: "Thunder",
+    artist: "Imagine Dragons",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025675e83f707f1d7271e5cf8a",
+  },
+  {
+    id: "02BcXEH1zJYbXSabPtNlKf",
+    title: "Lose My Mind (feat. Doja Cat) [From F1® The Movie]",
+    artist: "Don Toliver, Doja Cat, F1 The Album",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d4c0243b55cdf7394323e710",
+  },
+  {
+    id: "5MsppdluFsCLJRDmTpybRj",
+    title: 'Amaze Amaze Amaze (Fist My Bump) - from "Project Hail Mary"',
+    artist: "Daniel Pemberton",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02386bb0988c7e5707d90f4f59",
+  },
+  {
+    id: "2LlQb7Uoj1kKyGhlkBf9aC",
+    title: "Thriller",
+    artist: "Michael Jackson",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0232a7d87248d1b75463483df5",
+  },
+];

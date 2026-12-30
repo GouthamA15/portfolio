@@ -87,7 +87,7 @@ export default function HeroSection(): JSX.Element {
             <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="#contact" className="btn-primary">
               Hire Me
             </motion.a>
-            <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="/Goutham_Full_Stack_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="/Goutham_Masna.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">
               Resume
             </motion.a>
           </motion.div>
@@ -123,7 +123,7 @@ export default function HeroSection(): JSX.Element {
               <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="#contact" className="btn-primary">
                 Hire Me
               </motion.a>
-              <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="/Goutham_Full_Stack_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="/Goutham_Masna.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline">
                 Resume
               </motion.a>
             </motion.div>
