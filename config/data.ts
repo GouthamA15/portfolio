@@ -49,6 +49,30 @@ export const education = [
 
 export const projects = [
   {
+    id: "queryguard",
+    title: "QueryGuard",
+    role: "AI Systems & Backend Engineer",
+    image: "/projects/queryguard-portfolio.png",
+    description:
+      "An AI-agent database firewall and MCP (Model Context Protocol) proxy for secure database interactions. Enforces safety policies with real-time SQL inspection while preventing excessive token burn during agent workflows.",
+    stack: ["MCP", "SQL", "AI Agents", "Security Proxy"],
+    github: "https://github.com/GouthamA15/QueryGuard",
+    live: "",
+    featured: true,
+  },
+  {
+    id: "vidbolt-stream",
+    title: "VidBolt-Stream",
+    role: "Full Stack Developer",
+    image: "/projects/vidbolt-stream.png",
+    description:
+      "A cinema-grade movie streaming platform engineered for instant live search, adaptive theater controls, lights-off mode, personal watchlists, and an env-secured API proxy for responsive desktop and mobile playback.",
+    stack: ["Streaming Platform", "API Proxy", "REST APIs", "Responsive UI"],
+    github: "https://github.com/GouthamA15/vidbolt-stream",
+    live: "https://vidbolt-stream.netlify.app/",
+    featured: true,
+  },
+  {
     id: "kucet-cms",
     title: "KUCET College Management System",
     role: "Full Stack Developer",

@@ -47,15 +47,8 @@ export default function HeroSection(): JSX.Element {
       />
 
       {/* Mobile-only stacked hero */}
-      <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="container-base mobile-only" style={{ position: "relative", zIndex: 1, paddingTop: "2rem", paddingBottom: "1rem", minHeight: "calc(100vh - 72px)" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "center", textAlign: "center" }}>
-          <motion.div variants={itemVariants} style={{ width: "100%" }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.35rem 0.9rem", borderRadius: 99, fontSize: "0.8rem", fontWeight: 500, background: "rgba(94,205,201,0.08)", border: "1px solid rgba(94,205,201,0.2)", color: "var(--accent-teal)" }}>
-              <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity }} style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent-teal)", display: "inline-block", boxShadow: "0 0 8px var(--accent-teal)" }} />
-              Available for opportunities
-            </span>
-          </motion.div>
-
+      <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="container-base mobile-only" style={{ position: "relative", zIndex: 1, flexDirection: "column", justifyContent: "center", alignItems: "center", paddingTop: "1.5rem", paddingBottom: "2.5rem", minHeight: "calc(100vh - 72px)" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", alignItems: "center", textAlign: "center", width: "100%", maxWidth: "460px" }}>
           <motion.div variants={itemVariants} style={{ display: "flex", justifyContent: "center", width: "100%" }}>
             <div className="glass-card" style={{ width: "clamp(110px, 36vw, 200px)", aspectRatio: "1 / 1", borderRadius: "9999px", overflow: "hidden", position: "relative" }}>
               {personalInfo.avatar ? (
@@ -74,7 +67,7 @@ export default function HeroSection(): JSX.Element {
             <span className="gradient-text">Kumar</span>
           </motion.h1>
 
-          <motion.div variants={itemVariants} style={{ display: "flex", alignItems: "center", gap: "0.5rem", height: "2rem" }}>
+          <motion.div variants={itemVariants} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", height: "2rem", width: "100%" }}>
             <span style={{ fontSize: "0.9rem", color: "var(--text-muted)", letterSpacing: "0.08em", fontWeight: 600 }}>/</span>
             <div style={{ display: "flex", alignItems: "center", minHeight: "1.6rem" }}>
               <AnimatePresence mode="wait">
@@ -90,7 +83,7 @@ export default function HeroSection(): JSX.Element {
             {personalInfo.tagline} Passionate about crafting <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>intelligent systems</span> and <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>elegant interfaces</span> that scale.
           </motion.p>
 
-          <motion.div variants={itemVariants} className="hero-ctas" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
+          <motion.div variants={itemVariants} className="hero-ctas" style={{ display: "flex", justifyContent: "center", gap: "0.75rem", flexWrap: "wrap", marginTop: "0.5rem", width: "100%" }}>
             <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} href="#contact" className="btn-primary">
               Hire Me
             </motion.a>
@@ -103,15 +96,8 @@ export default function HeroSection(): JSX.Element {
 
       {/* Desktop two-column hero */}
       <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="container-base desktop-only" style={{ position: "relative", zIndex: 1, minHeight: "calc(100vh - 72px)" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(140px, 320px)", gap: "clamp(1.25rem, 4vw, 3rem)", alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(140px, 320px)", gap: "clamp(1.25rem, 4vw, 3rem)", alignItems: "center", minHeight: "calc(100vh - 72px)", paddingTop: "clamp(1.5rem, 4vh, 3rem)", paddingBottom: "clamp(2rem, 5vh, 4rem)" }}>
           <div style={{ maxWidth: "680px", minWidth: 0 }}>
-            <motion.div variants={itemVariants} style={{ marginBottom: "1.25rem" }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.4rem 1rem", borderRadius: "99px", fontSize: "0.8rem", fontWeight: 500, background: "rgba(94,205,201,0.08)", border: "1px solid rgba(94,205,201,0.2)", color: "var(--accent-teal)" }}>
-                <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity }} style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent-teal)", display: "inline-block", boxShadow: "0 0 8px var(--accent-teal)" }} />
-                Available for opportunities
-              </span>
-            </motion.div>
-
             <motion.h1 variants={itemVariants} style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem, 7vw, 4.5rem)", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.04em", color: "var(--text-primary)", marginBottom: "1rem" }}>
               Masna Goutham
               <br />
@@ -144,7 +130,7 @@ export default function HeroSection(): JSX.Element {
 
             <motion.div variants={itemVariants} style={{ display: "flex", gap: "2.5rem", marginTop: "3rem", paddingTop: "2.5rem", borderTop: "1px solid rgba(255,255,255,0.06)", flexWrap: "wrap" }}>
               {[
-                { label: "Projects Built", value: "4+" },
+                { label: "Projects Built", value: "6+" },
                 { label: "Technologies", value: "15+" },
                 { label: "Years Learning", value: "2+" },
               ].map((stat) => (
