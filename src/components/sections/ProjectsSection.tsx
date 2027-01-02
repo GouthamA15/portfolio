@@ -41,7 +41,7 @@ const DEFAULT_BADGE = { bg: "rgba(255,255,255,0.05)", text: "#94a3b8", border: "
 
 const PLACEHOLDER_ACCENTS: Record<string, string> = {
   "queryguard":     "#5ECDC9",
-  "vidbolt-stream": "#F97316",
+  "yepoo-stream":   "#F97316",
   "kucet-cms":      "#7B8CDE",
   "campus-chatbot": "#5ECDC9",
   "ecg-ml":         "#A78BFA",
@@ -50,7 +50,7 @@ const PLACEHOLDER_ACCENTS: Record<string, string> = {
 
 const TAB_LABELS: Record<string, string> = {
   "queryguard":     "QueryGuard",
-  "vidbolt-stream": "VidBolt-Stream",
+  "yepoo-stream":   "Yepoo-Stream",
   "kucet-cms":      "KUCET CMS",
   "campus-chatbot": "Campus Chatbot",
   "ecg-ml":         "ECG Analyzer",
@@ -197,16 +197,17 @@ export default function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
   const [stageHeight, setStageHeight] = useState(410);
 
   const stageViewportRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const activeCardRef = useRef<HTMLElement | null>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dragStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const didDragRef = useRef(false);
+  const rafIdRef = useRef<number | null>(null);
+  const pendingDragXRef = useRef(0);
   const wheelLockRef = useRef(0);
   const activeIndexRef = useRef(activeIndex);
   activeIndexRef.current = activeIndex;
@@ -226,7 +227,7 @@ export default function ProjectsSection() {
     if (!el) return;
     const measure = () => {
       const nextHeight = Math.ceil(el.offsetHeight);
-      if (nextHeight > 0) setStageHeight(prev => (prev === nextHeight ? prev : nextHeight));
+      if (nextHeight > 0) setStageHeight(prev => (Math.abs(prev - nextHeight) <= 1 ? prev : nextHeight));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -234,12 +235,25 @@ export default function ProjectsSection() {
     return () => ro.disconnect();
   }, [activeIndex, expandedId, isMobile]);
 
-  // Smoothly scroll ONLY the horizontal pill bar to center the active tab
+  // Cleanup pending rAF on unmount
+  useEffect(() => {
+    return () => {
+      if (rafIdRef.current !== null) cancelAnimationFrame(rafIdRef.current);
+    };
+  }, []);
+
+  // Smoothly scroll ONLY the horizontal pill bar to center the active tab on any screen
   useEffect(() => {
     const container = tabsRef.current;
     const btn = tabButtonRefs.current[activeIndex];
     if (!container || !btn) return;
-    const targetLeft = btn.offsetLeft - container.clientWidth / 2 + btn.offsetWidth / 2;
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const targetLeft =
+      container.scrollLeft +
+      (btnRect.left - containerRect.left) -
+      container.clientWidth / 2 +
+      btnRect.width / 2;
     container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }, [activeIndex]);
 
@@ -274,14 +288,34 @@ export default function ProjectsSection() {
     return () => el.removeEventListener("wheel", onWheel);
   }, [total]);
 
+  const flushDragX = useCallback((value: number) => {
+    pendingDragXRef.current = value;
+    if (rafIdRef.current !== null) return;
+    rafIdRef.current = requestAnimationFrame(() => {
+      rafIdRef.current = null;
+      stageRef.current?.style.setProperty("--drag-x", `${pendingDragXRef.current}px`);
+    });
+  }, []);
+
+  const resetDragVisuals = useCallback(() => {
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    pendingDragXRef.current = 0;
+    const stage = stageRef.current;
+    if (stage) {
+      stage.removeAttribute("data-dragging");
+      stage.style.setProperty("--drag-x", "0px");
+    }
+  }, []);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
     if (target.closest("a, button")) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     dragStartRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
     didDragRef.current = false;
-    setIsDragging(false);
-    setDragOffset(0);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -290,17 +324,22 @@ export default function ProjectsSection() {
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
     if (!didDragRef.current) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
       // Let vertical scroll win on touch devices
       if (Math.abs(dy) > Math.abs(dx)) {
         dragStartRef.current = null;
         return;
       }
       didDragRef.current = true;
-      setIsDragging(true);
+      stageRef.current?.setAttribute("data-dragging", "true");
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is unavailable
+      }
     }
     const clamped = Math.max(-180, Math.min(180, dx * 0.85));
-    setDragOffset(clamped);
+    flushDragX(clamped);
   };
 
   const handlePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -308,9 +347,16 @@ export default function ProjectsSection() {
     if (!start || e.pointerId !== start.pointerId) return;
     const dx = e.clientX - start.x;
     dragStartRef.current = null;
-    setIsDragging(false);
-    setDragOffset(0);
-    if (didDragRef.current && Math.abs(dx) > 48) {
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Ignore release errors
+      }
+    }
+    resetDragVisuals();
+    const threshold = isMobile ? 36 : 48;
+    if (didDragRef.current && Math.abs(dx) > threshold) {
       step(dx < 0 ? 1 : -1);
     }
     // Clear drag flag after the click event tick
@@ -423,10 +469,11 @@ export default function ProjectsSection() {
         <div className="coverflow-edge coverflow-edge-right" aria-hidden="true" />
 
         <div
+          ref={stageRef}
           className="coverflow-stage"
           style={{
             height: `${stageHeight + (isMobile ? 28 : 56)}px`,
-            transition: isDragging ? "none" : "height 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+            transition: "height 320ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
           {projects.map((project, index) => {
@@ -437,8 +484,8 @@ export default function ProjectsSection() {
             const visibleStack = isExpanded ? project.stack : project.stack.slice(0, 4);
             const hiddenCount = project.stack.length - 4;
 
-            // Compute GPU-composited 3D transform for each position
-            const dragNudge = dragOffset * (isActive ? 1 : 0.42);
+            // Compute GPU-composited 3D transform for each position (drag driven by --drag-x)
+            const dragFactor = isActive ? 1 : 0.42;
             let tx = 0;
             let tz = 0;
             let scale = 1;
@@ -467,8 +514,8 @@ export default function ProjectsSection() {
             }
 
             const transform = isMobile
-              ? `translate(-50%, -50%) translate3d(calc(${tx}% + ${dragNudge}px), 0, 0) scale(${scale})`
-              : `translate(-50%, -50%) translate3d(calc(${tx}% + ${dragNudge}px), 0, ${tz}px) rotateY(${rotY}deg) scale(${scale})`;
+              ? `translate3d(-50%, -50%, 0) translate3d(calc(${tx}% + var(--drag-x, 0px) * ${dragFactor}), 0, 0) scale(${scale})`
+              : `translate3d(-50%, -50%, 0) translate3d(calc(${tx}% + var(--drag-x, 0px) * ${dragFactor}), 0, ${tz}px) rotateY(${rotY}deg) scale(${scale})`;
 
             const isHidden = isMobile ? absOffset > 1 : absOffset > 2;
 
@@ -485,10 +532,8 @@ export default function ProjectsSection() {
                   opacity,
                   zIndex,
                   pointerEvents: isHidden ? "none" : "auto",
-                  cursor: isDragging ? "grabbing" : "pointer",
-                  transition: isDragging
-                    ? "none"
-                    : "transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease, border-color 250ms ease, box-shadow 420ms ease",
+                  visibility: isHidden ? "hidden" : "visible",
+                  willChange: isHidden ? "auto" : "transform, opacity",
                 }}
               >
                 {/* Thumbnail */}
@@ -681,11 +726,13 @@ export default function ProjectsSection() {
       <style>{`
         /* Horizontally scrollable pill selector tabs */
         .coverflow-tabs {
+          position: relative;
           display: flex;
           align-items: center;
           gap: 0.55rem;
           overflow-x: auto;
           overflow-y: hidden;
+          overscroll-behavior-x: contain;
           padding: 0.25rem 0.25rem 0.65rem;
           margin-bottom: 1.25rem;
           -webkit-overflow-scrolling: touch;
@@ -739,6 +786,7 @@ export default function ProjectsSection() {
           margin: 0 auto;
           overflow: hidden;
           touch-action: pan-y;
+          overscroll-behavior-x: contain;
           user-select: none;
           outline: none;
         }
@@ -752,6 +800,13 @@ export default function ProjectsSection() {
           width: 100%;
           perspective: 1200px;
           transform-style: preserve-3d;
+        }
+        .coverflow-stage[data-dragging="true"],
+        .coverflow-stage[data-dragging="true"] .coverflow-card {
+          transition: none !important;
+        }
+        .coverflow-stage[data-dragging="true"] .coverflow-card {
+          cursor: grabbing;
         }
 
         /* Soft blurry outer edges dissolving into --bg-base */
@@ -798,8 +853,9 @@ export default function ProjectsSection() {
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          will-change: transform, opacity;
+          cursor: pointer;
           backface-visibility: hidden;
+          transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
         }
         .coverflow-card.is-active {
           border-color: rgba(123,140,222,0.34);

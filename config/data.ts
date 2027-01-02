@@ -61,15 +61,15 @@ export const projects = [
     featured: true,
   },
   {
-    id: "vidbolt-stream",
-    title: "VidBolt-Stream",
+    id: "yepoo-stream",
+    title: "Yepoo-Stream",
     role: "Full Stack Developer",
-    image: "/projects/vidbolt-stream.png",
+    image: "/projects/yepoo-steam.png",
     description:
       "A cinema-grade movie streaming platform engineered for instant live search, adaptive theater controls, lights-off mode, personal watchlists, and an env-secured API proxy for responsive desktop and mobile playback.",
     stack: ["Streaming Platform", "API Proxy", "REST APIs", "Responsive UI"],
     github: "https://github.com/GouthamA15/vidbolt-stream",
-    live: "https://vidbolt-stream.netlify.app/",
+    live: "https://yepoo-stream.netlify.app/",
     featured: true,
   },
   {
